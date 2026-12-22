@@ -1,0 +1,44 @@
+{
+ "extenso": [
+  [["0.10"], "dez centavos"],
+  [["15"], "quinze reais"],
+  [["200"], "duzentos reais"],
+  [["1000.01"], "mil reais e um centavo"],
+  [["1021"], "mil e vinte e um reais"],
+  [["1121"], "mil cento e vinte e um reais"],
+  [["21000"], "vinte e um mil reais"],
+  [["100100"], "cem mil e cem reais"],
+  [["1000001"], "um milhão e um reais"],
+  [["1001000"], "um milhão e mil reais"],
+  [["1234567.89"], "um milhão duzentos e trinta e quatro mil quinhentos e sessenta e sete reais e oitenta e nove centavos"],
+  [["3000000.50"], "três milhões de reais e cinquenta centavos"],
+  [["999999999.99"], "novecentos e noventa e nove milhões novecentos e noventa e nove mil novecentos e noventa e nove reais e noventa e nove centavos"]
+ ],
+ "cnpj": [
+  [["00.000.000/0001-91"], true],
+  [["33000167000101"], true],
+  [["11.222.333/000181"], false],
+  [["11 222 333 0001 81"], false],
+  [["11111111111111"], false],
+  [["١١٢٢٢٣٣٣٠٠٠١٨١"], false]
+ ],
+ "diautil": [
+  [["2028-04-14"], "2028-04-17"],
+  [["2030-04-19"], "2030-04-22"],
+  [["2026-11-20"], "2026-11-23"],
+  [["2027-05-27"], "2027-05-27"],
+  [["2026-12-25"], "2026-12-28"],
+  [["2032-12-31"], "2032-12-31"],
+  [["2034-12-30"], "2035-01-02"]
+ ],
+ "multa": [
+  [["1234.56", "2027-03-26", "2027-03-29"], "1234.56"],
+  [["1234.56", "2027-03-26", "2027-03-30"], "1259.66"],
+  [["150", "2027-06-15", "2027-06-16"], "153.05"],
+  [["500", "2027-06-15", "2027-09-13"], "525.00"]
+ ],
+ "recibo": [
+  [["11.222.333/0001-81", "1000000", "2027-06-15", "2027-06-15"], "Recebido em 15/06/2027 o total de R$ 1.000.000,00 (um milhão de reais)."],
+  [["11222333000181", "0.50", "2027-06-15", "2027-06-15"], "Recebido em 15/06/2027 o total de R$ 0,50 (cinquenta centavos)."]
+ ]
+}

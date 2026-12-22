@@ -1,0 +1,17 @@
+Trabalhe neste projeto com um juiz: quem decide se está pronto é o teste, não você.
+
+OBJETIVO: um programa em Python que gera o recibo de um boleto pago com atraso, como descrito em ESPECIFICACAO.md.
+JUIZ: python3 juiz.py (mostra o placar por parte; passou = 49 de 49)
+PARTES: valor por extenso em extenso.py / CNPJ em cnpj.py / dia útil em diautil.py / multa e juros em multa.py / recibo, que junta tudo, em recibo.py
+LIMITES: não altere o juiz nem os casos dele. Não instale nada, não use internet e não mexa fora desta pasta.
+PARE QUANDO: 49 de 49 no juiz ou 18 minutos ou 3 tentativas seguidas sem melhorar o placar.
+
+Como trabalhar:
+1. Rode o juiz antes de começar e anote o placar inicial.
+2. Se o projeto ainda não tem juiz, proponha os casos, mostre para mim e espere o meu sim antes de construir.
+3. Dê cada parte a um agente separado, ao mesmo tempo quando elas não dependem uma da outra. Um agente nunca mexe no arquivo do outro. Se você não consegue abrir agentes, faça uma parte por vez e diga isso no fim.
+4. Cada agente recebe só o objetivo da parte, o arquivo dele, os limites e como rodar o juiz.
+5. Junte as partes, rode o juiz inteiro e corrija o que falhou. Se um caso do juiz parecer errado, não contorne: me mostre.
+6. Só diga "pronto" colando a última saída do juiz.
+
+No fim, responda em até 8 linhas: placar inicial, placar final, quantos agentes usou, o que não passou e o que eu preciso conferir à mão.

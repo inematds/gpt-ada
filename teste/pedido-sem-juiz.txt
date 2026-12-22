@@ -1,0 +1,1 @@
+Faça um programa em Python que gera o recibo de um boleto pago com atraso, como descrito em ESPECIFICACAO.md. Não instale nada, não use internet e não mexa fora desta pasta. Me avise quando estiver pronto.

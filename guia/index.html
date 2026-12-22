@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPT-Ada — o modelo é fechado, o jeito de trabalhar você já pode usar</title>
+<meta name="description" content="Você não pode usar o GPT-Ada, a IA mais forte da OpenAI. O jeito de trabalhar que ela mostrou, um teste que julga e vários agentes, cabe nos modelos que você já tem.">
+<meta property="og:title" content="O GPT-Ada está fechado. O método, você usa hoje.">
+<meta property="og:description" content="Um teste julga a sua IA, e vários agentes trabalham. Grátis no inema.club.">
+<meta property="og:image" content="https://inematds.github.io/gpt-ada/guia/assets/banner.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/gpt-ada/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/gpt-ada/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/gpt-ada/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  /* mapa "O que gasta IA" (#custos, D40): no celular cada etapa vira um bloco, para a variável aparecer sem arrastar */
+  #custos .tres-c{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:26px 0}
+  #custos code{overflow-wrap:anywhere}#custos table{width:100%;border-collapse:collapse}
+  @media(max-width:820px){#custos .tres-c{grid-template-columns:1fr}}
+  @media(max-width:540px){#custos table{min-width:0;display:block}#custos tbody,#custos thead{display:block}#custos tr:first-child{display:none}
+    #custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos td{display:block;padding:1px 0;border:0}#custos td:first-child{font-family:Sora;font-weight:800}}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+/* só as cenas deste guia */
+.qi{display:block;width:100%;max-width:760px;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:12px;margin:6px 0 16px}
+.cj{display:grid;gap:10px}.cj p{display:grid;grid-template-columns:96px 1fr auto;gap:10px;align-items:center;margin:0;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:.93rem}.cj span{color:var(--mut)}.cj i{font:700 .8rem Sora,sans-serif;font-style:normal;padding:.3em .6em;border-radius:6px;border:1px solid var(--dash)}.cj .no{border-color:var(--bad);color:var(--bad)}
+.cp{display:grid;gap:10px}.cp-l{display:grid;grid-template-columns:130px 1fr;gap:10px;align-items:center;font-size:.93rem}.cp-l u{display:block;height:14px;border-radius:7px;background:#FACC15;transform:scaleX(.08);transform-origin:left;transition:transform 1.3s}.cp-l.on u{transform:scaleX(1)}.cp-j{padding:14px;border:2px solid #FACC15;border-radius:10px;text-align:center;font:700 .95rem Sora,sans-serif}.cp-f{background:#FACC15;color:#1a1206}
+.cm{display:grid;gap:10px}.cm p{margin:0;padding:11px 14px;border-radius:14px;max-width:86%;font-size:.93rem}.cm-v{justify-self:end;background:#FACC15;color:#1a1206}.cm-i{justify-self:start;background:var(--card);border:1px solid var(--line)}
+.cg{display:block;width:100%;height:auto}.cg line{stroke:var(--dash)}.cg rect{fill:#FACC15}.cg rect.p{fill:var(--mut)}.cg text{font:600 14px Sora,sans-serif;fill:var(--txt)}.cg .g{font-size:18px;font-weight:800}
+.numero b{font-size:1.6rem;white-space:nowrap}
+@media(max-width:420px){.cj p{grid-template-columns:1fr auto}.cj b{grid-column:1}.cp-l{grid-template-columns:112px 1fr}}
+</style>
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">⚖️ GPT-Ada</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Seções"><a href="#jeitos">As 4 peças</a><a href="#importantes">Questões</a><a href="#comecar">Na prática</a><a href="#prova">Medido</a></nav>
+  <span class="lang" aria-label="Idioma"><a class="on" aria-current="true" href="./">PT</a><a href="en/">EN</a><a href="es/">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1><span class="marcao"><span class="nm">GPT-Ada</span> <span class="esp">o método que você já pode usar</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">O GPT-Ada está fechado.</span> <span class="l">O método, você usa hoje.</span> <span class="l">Um teste julga a sua IA.</span></span></h1>
+<p class="lead">A IA mais forte da OpenAI só vai para empresas escolhidas. Mas o jeito de trabalhar que ela mostrou cabe no Codex, no Claude ou no ChatGPT que você já usa: um teste decide se está pronto, e vários agentes dividem o trabalho. Este kit traz a folha e o pedido para colar.</p>
+</div>
+<figure class="f2"><img alt="Banner: o jeito do GPT-Ada. Você não tem o modelo, tem o método." height="788" src="assets/banner.jpg" width="1400"/></figure>
+<div class="h-bot"><div class="cta"><a class="btn" href="#comecar">Copiar o pedido e começar</a><a class="btn ghost" href="#jeitos">Ver as 4 peças</a></div>
+<ul class="fatos"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>O kit é grátis e não precisa programar para ler a folha.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Serve para os modelos públicos. Não dá acesso ao GPT-Ada.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Testado em 22/12/2026 com Codex e Claude Code, e o resultado está aqui, até onde não ajudou.</span></li></ul></div>
+<figure class="f1"><img alt="Imagem de abertura do projeto GPT-Ada" height="733" src="assets/hero.jpg" width="1100"/></figure>
+</div></header>
+
+<main>
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">Em uma frase</p>
+<p class="frase"><strong>Você quer que a IA entregue um projeto pronto de verdade, sem ter de acreditar na palavra dela.</strong> Este kit gratuito traz três folhas:</p>
+<ul class="tres-j"><li><strong>Projeto com juiz:</strong> a folha para preencher e o pedido para colar na sua IA;</li>
+<li><strong>O próximo Opus:</strong> o que a Anthropic disse que vai bloquear e o que não vai;</li>
+<li><strong>Público ou fechado:</strong> o que você pode usar hoje e o que ficou só para escolhidos.</li></ul>
+<p class="mut">Para usar o pedido, você precisa de uma IA que mexe em arquivos no seu computador, como o Codex ou o Claude Code. As outras duas folhas são só para ler.</p>
+<h2 style="margin-top:44px">O que é o GPT-Ada</h2>
+<p class="sub">É um modelo de IA que a OpenAI anunciou em 21/12/2026, o primeiro do programa Voyager. Só empresas e pesquisadores escolhidos usam. Segundo a OpenAI, um engenheiro dirigiu cerca de 70 agentes por vez e chegou, em dois dias, a um motor JavaScript, o programa que faz as páginas da internet funcionarem. Ele escolheu os testes. Os agentes fizeram o resto, com pouca orientação.</p>
+<p class="sub"><strong>Agente</strong> é uma cópia da IA que recebe uma parte do trabalho e age sozinha nela. <strong>Juiz</strong> é o teste que diz "passou" ou "não passou".</p>
+<p class="analogia"><b>Como no dia a dia:</b> numa prova com gabarito, ninguém discute se o aluno acha que foi bem. O gabarito responde. O juiz é o gabarito do seu projeto.</p>
+</div></div></section>
+
+<section id="quem"><div class="wrap"><p class="kicker">Para quem</p><h2>É para você se…</h2><div class="publicos">
+<article class="pub"><img alt="Desenvolvedor em casa, olhando para a câmera" class="quem-img" height="507" loading="lazy" src="assets/quem-projeto.jpg" width="760"/><h3>Você ouve "pronto" e não está</h3><p>Pede um projeto maior para a IA, ela diz que terminou, e o erro aparece quando você usa. Você quer uma prova antes de aceitar.</p><p class="usa">Usa: a folha Projeto com juiz</p></article>
+<article class="pub"><img alt="Analista no escritório, olhando para a câmera" class="quem-img" height="507" loading="lazy" src="assets/quem-claude.jpg" width="760"/><h3>Você trabalha com o Claude</h3><p>Leu que o próximo Opus vai bloquear pesquisa de IA e quer saber se o seu trabalho entra nisso.</p><p class="usa">Usa: a folha O próximo Opus</p></article>
+<article class="pub"><img alt="Dono de empresa pequena no escritório, olhando para a câmera" class="quem-img" height="507" loading="lazy" src="assets/quem-empresa.jpg" width="760"/><h3>Você escolhe a IA da equipe</h3><p>Viu a notícia do GPT-Ada e precisa separar o que dá para usar agora do que só existe para escolhidos.</p><p class="usa">Usa: a folha Público ou fechado</p></article>
+</div></div></section>
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="Banner: projeto com juiz, em seis tópicos: objetivo, teste que julga, partes, agentes, placar e hora de parar" height="788" loading="lazy" src="assets/banner-grade.jpg" width="1400"/></figure>
+<hr class="risco"/><p class="kicker">Como funciona</p><h2>Um projeto com juiz, em 5 passos</h2>
+<p class="sub">Você decide o que é certo. A IA trabalha até o teste concordar.</p><div class="passos">
+<article class="passo"><header><span class="n">1</span><h3>Você escreve o que é certo</h3></header><div class="quem"><span class="tag">Você</span><p>Anota o objetivo e alguns exemplos com a resposta certa, incluindo os casos estranhos. Guarda uns poucos sem mostrar à IA.</p></div><p class="porque"><span>Por quê</span> Sem exemplo certo, quem decide se ficou bom é a própria IA.</p></article>
+<article class="passo"><header><span class="n">2</span><h3>A IA monta ou roda o juiz</h3></header><div class="quem"><span class="tag ia">A IA</span><p>Se ainda não há teste, ela propõe um a partir dos seus exemplos e espera o seu sim. Depois anota o placar inicial.</p></div><p class="porque"><span>Por quê</span> Você aprova a régua antes de a obra começar.</p></article>
+<article class="passo"><header><span class="n">3</span><h3>O trabalho se divide</h3></header><div class="quem"><span class="tag ia">A IA</span><p>Entrega cada parte a um agente, com um arquivo só dele. O que não depende um do outro anda ao mesmo tempo.</p></div><p class="porque"><span>Por quê</span> Dois agentes no mesmo arquivo desfazem o trabalho um do outro.</p></article>
+<article class="passo"><header><span class="n">4</span><h3>O juiz dá o placar</h3></header><div class="quem"><span class="tag prog">O programa</span><p>Roda todos os casos e mostra quantos passaram em cada parte.</p></div><div class="quem"><span class="tag ia">A IA</span><p>Corrige o que falhou e roda tudo de novo.</p></div><p class="porque"><span>Por quê</span> O conserto de uma parte pode quebrar outra. Por isso roda tudo.</p></article>
+<article class="passo"><header><span class="n">5</span><h3>Você confere e aceita</h3></header><div class="quem"><span class="tag">Você</span><p>Roda o juiz, testa os casos guardados e olha o que nenhum teste mede, como a clareza do texto.</p></div><p class="porque"><span>Por quê</span> Passar no teste não quer dizer que está bom em tudo. Quer dizer que passou no que você perguntou.</p></article>
+</div></div></section>
+
+<section id="jeitos"><div class="wrap"><p class="kicker">As 4 peças</p><h2>O que faz o projeto com juiz andar</h2>
+<p class="sub">As cenas usam o projeto do nosso teste: um programa que faz o recibo de um boleto pago com atraso. As falas e os erros mostrados são exemplos.</p>
+<div class="jeitos-l">
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>O juiz confere quatro linhas</span><button data-btn="" type="button">Pausar</button></div><div class="cj"><p data-at="1"><span>R$ 1.000,00</span><b>mil reais</b><i class="ok">passou</i></p>
+<p data-at="2"><span>R$ 1.100,00</span><b>mil e cem reais</b><i class="ok">passou</i></p>
+<p data-at="3"><span>R$ 1.001,00</span><b>mil um reais</b><i class="no">não passou</i></p>
+<p data-at="4"><span>Certo</span><b>mil e um reais</b><i class="ok">corrigir</i></p></div></div>
+<div class="jl-txt"><p class="num">Peça 1</p><h3>O juiz</h3><p class="bom">Um teste responde, não a opinião da IA.</p><p>Cada caso tem uma entrada e a resposta certa. O juiz compara as duas. Uma palavra a menos já aparece como erro, mesmo que a IA diga que terminou.</p>
+<p class="analogia"><b>Como no dia a dia:</b> a balança do mercado. O vendedor pode achar que deu um quilo; quem diz é a balança.</p>
+<ul class="chips"><li>5 a 20 casos para começar</li><li>inclua os estranhos</li><li>a IA não altera o juiz</li></ul></div></article>
+<article class="jeito-l">
+<div class="scan" data-cena="6"><div class="ctl"><span>Três ao mesmo tempo, duas depois</span><button data-btn="" type="button">Pausar</button></div><div class="cp"><div class="cp-l" data-at="1"><span>Valor por extenso</span><u></u></div><div class="cp-l" data-at="1"><span>CNPJ</span><u></u></div><div class="cp-l" data-at="1"><span>Dia útil</span><u></u></div><div class="cp-l" data-at="3"><span>Multa e juros</span><u></u></div>
+<div class="cp-j" data-at="5">Recibo: junta tudo</div><div class="cp-j cp-f" data-at="6">O juiz roda no conjunto</div></div></div>
+<div class="jl-txt"><p class="num">Peça 2</p><h3>As partes</h3><p class="bom">Cada agente cuida de um arquivo só dele.</p><p>No nosso teste com o Claude Code foram cinco agentes. Três partes soltas andaram ao mesmo tempo. A multa esperou o cálculo do dia útil, e o recibo, que junta tudo, veio por último.</p>
+<p class="analogia"><b>Como no dia a dia:</b> numa cozinha, um corta, outro cozinha, outro prepara a sobremesa. Ninguém mexe na panela do outro, e o prato é montado no fim.</p>
+<ul class="chips"><li>2 a 4 agentes para começar</li><li>um arquivo por agente</li></ul></div></article>
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>Conversa de exemplo</span><button data-btn="" type="button">Pausar</button></div><div class="cm"><p class="cm-v" data-at="1">O caso de R$ 1.001,00 falhou. Corrija só o valor por extenso e rode o juiz inteiro.</p><p class="cm-i" data-at="2">Corrigido. Placar: 49 de 49.</p><p class="cm-v" data-at="3">Faltou o feriado de 20/11. Acrescentei o caso. Rode de novo.</p><p class="cm-i" data-at="4">Passou. Placar: 50 de 50.</p></div></div>
+<div class="jl-txt"><p class="num">Peça 3</p><h3>Mensagens curtas</h3><p class="bom">Diga o que mudou, não o projeto inteiro.</p><p>A OpenAI contou que o engenheiro escreveu 2.130 palavras em 88 mensagens até o motor passar de 98% nos testes: cerca de 24 palavras por mensagem, na nossa conta. O detalhe mora no juiz, e a mensagem só aponta o próximo passo.</p>
+<p class="analogia"><b>Como no dia a dia:</b> o técnico na beira do campo grita uma instrução, não relê o regulamento.</p>
+<ul class="chips"><li>o que falhou</li><li>qual parte corrigir</li><li>rodar o juiz inteiro</li></ul></div></article>
+<article class="jeito-l">
+<div class="scan" data-cena="6"><div class="ctl"><span>Placar de cinco tentativas, exemplo</span><button data-btn="" type="button">Pausar</button></div><svg class="cg" viewBox="0 0 360 210" role="img" aria-label="Três tentativas paradas no mesmo placar mandam parar"><line x1="30" y1="170" x2="340" y2="170"/><rect data-at="1" x="45" y="120" width="42" height="50"/><rect data-at="2" x="105" y="70" width="42" height="100"/><rect class="p" data-at="3" x="165" y="70" width="42" height="100"/><rect class="p" data-at="4" x="215" y="70" width="42" height="100"/><rect class="p" data-at="5" x="265" y="70" width="42" height="100"/><text x="45" y="192">1ª</text><text x="105" y="192">2ª</text><text x="165" y="192">3ª, 4ª e 5ª</text><text class="g" data-at="6" x="165" y="45">Não subiu: pare</text></svg></div>
+<div class="jl-txt"><p class="num">Peça 4</p><h3>A hora de parar</h3><p class="bom">Combine o fim antes de começar.</p><p>Pare quando tudo passar, quando o tempo acabar ou depois de três tentativas sem melhorar o placar. Se travou, o problema costuma estar no teste ou na divisão. Insistir só gasta o seu limite de uso.</p>
+<p class="analogia"><b>Como no dia a dia:</b> procurar a chave no mesmo bolso pela quarta vez não faz a chave aparecer.</p>
+<ul class="chips"><li>placar completo</li><li>teto de tempo</li><li>3 tentativas paradas</li></ul></div></article>
+</div>
+<div class="tabela-wrap"><table class="tabela"><thead><tr><th></th><th>Quem define</th><th>Evita</th><th>Sinal de que falta</th></tr></thead><tbody>
+<tr><th>O juiz</th><td>você</td><td>"pronto" sem estar</td><td>você descobre o erro usando</td></tr>
+<tr><th>As partes</th><td>você e a IA</td><td>um agente desfazer o outro</td><td>o mesmo arquivo muda toda hora</td></tr>
+<tr><th>Mensagens curtas</th><td>você</td><td>a IA se perder no pedido</td><td>você cola o projeto de novo</td></tr>
+<tr><th>A hora de parar</th><td>você</td><td>gastar uso à toa</td><td>o placar não sobe, e ninguém para</td></tr>
+</tbody></table></div></div></section>
+
+<section id="importantes"><div class="wrap"><p class="kicker">Questões importantes</p><h2>Três perguntas antes de se animar</h2>
+<div class="questao"><h3 class="q-tit"><span class="n">1</span>Dá para conseguir o GPT-Ada?</h3><img alt="Porta de cofre fechada com um crachá no leitor" class="qi" height="507" loading="lazy" src="assets/q-acesso.jpg" width="760"/>
+<p class="sub">Só se a OpenAI escolher a sua empresa ou o seu grupo de pesquisa. Este kit não muda isso.</p>
+<div class="duas"><div class="bloco"><h3>O que se sabe</h3><p>Segundo a OpenAI, o risco do modelo é Crítico em cibersegurança e Alto em biologia, química e na capacidade de a IA melhorar a si mesma. Não há lançamento amplo neste momento.</p></div>
+<div class="bloco"><h3>O que não se pode dizer</h3><p>Que ele nunca será público. A OpenAI não disse isso, e avisou que algumas capacidades vão para outros produtos.</p></div></div>
+<p class="analogia"><b>Como no dia a dia:</b> o carro de corrida fica na pista. O cinto de segurança que nasceu lá você usa todo dia.</p></div>
+<div class="questao"><h3 class="q-tit"><span class="n">2</span>O próximo Opus vai bloquear o meu trabalho?</h3><img alt="Duas cancelas: uma abaixada e outra levantada" class="qi" height="507" loading="lazy" src="assets/q-opus.jpg" width="760"/>
+<p class="sub">Provavelmente não. Três dias antes da OpenAI, a Anthropic avisou que o próximo Claude Opus vai recusar ajuda para criar grandes modelos de linguagem. Usar a IA para programar não é o alvo.</p>
+<div class="duas"><div class="bloco"><h3>Não é alvo</h3><ul class="lista sim"><li><div><strong>Programar</strong><span>site, app, automação.</span></div></li><li><div><strong>Modelos que não são de linguagem</strong><span>financeiro, recomendação, antifraude.</span></div></li></ul></div>
+<div class="bloco"><h3>Bloqueado</h3><ul class="lista"><li><div><strong>A primeira etapa de criar um modelo de linguagem</strong><span>os dados, a arquitetura, a escala e o que a cerca, em qualquer tamanho.</span></div></li><li><div><strong>Por engano, às vezes, outra coisa</strong><span>a empresa admite. O bloqueio aparece na tela, e nos apps o pedido passa para um Claude anterior.</span></div></li></ul></div></div>
+<p class="analogia"><b>Como no dia a dia:</b> a oficina continua consertando carros. Ela só deixou de ensinar a montar o motor. A <a href="https://github.com/inematds/gpt-ada/blob/main/kit/proximo-opus-bloqueia.md" target="_blank" rel="noopener">folha completa</a> tem a lista.</p></div>
+<div class="questao"><h3 class="q-tit"><span class="n">3</span>Mais agentes é sempre melhor?</h3><img alt="Seis canetas escrevendo em seis folhas separadas em volta de um cronômetro" class="qi" height="507" loading="lazy" src="assets/q-agentes.jpg" width="760"/>
+<p class="sub">Não. No nosso teste, a IA que trabalhou sem juiz e sem dividir também acertou tudo, e em menos de um quarto do tempo. O projeto era pequeno e estava bem descrito.</p>
+<div class="duas"><div class="bloco"><h3>Vale a pena</h3><p>Quando o projeto tem partes que andam separadas e um resultado que dá para conferir. No nosso teste, o ganho foi a prova: ver o placar em vez de confiar. Projeto grande nós ainda não testamos.</p></div>
+<div class="bloco"><h3>Não vale</h3><p>Em tarefa de cinco minutos, em questão de gosto ou quando cada parte depende da anterior. Mais agentes também gastam mais do limite da sua assinatura.</p></div></div>
+<p class="analogia"><b>Como no dia a dia:</b> seis pessoas pintam uma casa mais depressa. Seis pessoas não trocam uma lâmpada mais depressa.</p></div>
+</div></section>
+
+<section id="custos"><div class="wrap"><p class="kicker">O que gasta IA</p><h2>Onde entra IA, onde é só programa e onde tem API</h2>
+<p class="sub">O kit não cobra nada nem chama serviço pago. A IA que trabalha é a sua, no limite de uso que já vem na sua assinatura.</p>
+<div class="tres-c"><div class="bloco"><h3>🧠 IA por assinatura</h3><p class="mut">Monta o juiz com você, divide as partes, faz e corrige. Cada agente a mais gasta um pouco mais do limite.</p></div>
+<div class="bloco"><h3>⚙️ Programa na sua máquina</h3><p class="mut">O juiz. Compara a resposta com o gabarito e mostra o placar, sem gastar IA.</p></div>
+<div class="bloco"><h3>🔌 API de serviço</h3><p class="mut">Nenhuma. O kit não usa chave nem serviço externo.</p></div></div>
+<table class="tabela"><tr><th>Etapa</th><th>Quem faz</th><th>O que gasta</th><th>Onde se troca o modelo</th></tr>
+<tr><td>Preencher a folha</td><td>Você</td><td>nada</td><td>não usa modelo</td></tr>
+<tr><td>Montar o juiz, dividir, fazer e corrigir</td><td>🧠 Codex ou Claude Code</td><td>limite da assinatura</td><td>o modelo da sessão aberta: <code>/model</code></td></tr>
+<tr><td>Rodar o juiz</td><td>⚙️ Programa</td><td>nada</td><td>não usa modelo</td></tr></table>
+<p class="sub">O kit não fixa modelo em nenhum arquivo. Vale o que estiver escolhido na sua conversa com a IA.</p></div></section>
+
+<section id="precisa"><div class="wrap"><p class="kicker">Antes de começar</p><h2>O que você precisa ter, e o que o kit não promete</h2>
+<div class="duas"><div class="bloco"><h3>Você precisa de</h3><ul class="lista sim">
+<li><div><strong>Uma IA que mexe em arquivos.</strong><span>Codex ou Claude Code, na assinatura que você já paga. No ChatGPT ou no Claude comuns, use a folha e peça uma parte por vez.</span></div></li>
+<li><div><strong>Três exemplos do que é certo.</strong><span>É o mínimo para nascer um juiz. Quanto mais estranhos os casos, melhor.</span></div></li>
+<li><div><strong>Uma pasta só para o projeto.</strong><span>Assim a IA não esbarra nos seus outros arquivos.</span></div></li></ul></div>
+<div class="bloco"><h3>O kit não promete</h3><ul class="lista">
+<li><div><strong>Acesso ao GPT-Ada.</strong><span>Isso só a OpenAI dá.</span></div></li>
+<li><div><strong>O resultado da OpenAI.</strong><span>Ela usou outro modelo e mais de 3.000 horas de agente, segundo ela mesma.</span></div></li>
+<li><div><strong>Ausência de erro.</strong><span>O juiz só pega o que você colocou nele.</span></div></li></ul></div></div></div></section>
+
+<section id="comecar"><div class="wrap"><div class="col"><p class="kicker">Na prática</p><h2>Para começar, cole este pedido na sua IA</h2>
+<ol class="tres"><li><p>Crie uma pasta vazia e abra o Codex ou o Claude Code nela.</p></li>
+<li><p>Cole o pedido e responda às perguntas. A IA preenche a folha com você.</p></li>
+<li><p>Leia os casos do juiz antes de dizer sim. No fim, peça o placar e teste um caso que a IA não viu.</p></li></ol>
+<div class="pedido"><div class="pedido-barra"><p>O texto é para a IA. Só copie e cole.</p><button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar o pedido</span></button></div>
+<pre id="pedidoTxt">Leia a folha kit/projeto-com-juiz.md do repositório https://github.com/inematds/gpt-ada e trabalhe comigo desse jeito.
+
+Primeiro, me faça uma pergunta por vez, em linguagem simples, para preencher a folha: o que vai existir no fim, três exemplos do resultado certo, um caso estranho, o que você não pode mexer e quando parar.
+
+Depois, proponha o juiz: os casos de teste, com a entrada e a resposta certa de cada um. Me mostre a lista e espere o meu sim. Não construa nada antes disso.
+
+Com o meu sim: rode o juiz e anote o placar inicial. Divida o projeto em partes que não dependem uma da outra e dê cada parte a um agente, com um arquivo só dele. Se você não consegue abrir agentes, faça uma parte por vez e me avise. Junte tudo, rode o juiz inteiro e corrija o que falhou, sem alterar o juiz.
+
+Pare quando tudo passar, no tempo que combinamos, ou depois de 3 tentativas sem melhorar o placar. Só diga "pronto" colando a última saída do juiz, e me diga o que eu ainda preciso conferir à mão.</pre></div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3"><div class="bloco"><h3>Quer só ler, sem instalar?</h3><p class="mut">Abra a folha <a href="https://github.com/inematds/gpt-ada/blob/main/kit/projeto-com-juiz.md" target="_blank" rel="noopener">Projeto com juiz</a> e o quadro <a href="https://github.com/inematds/gpt-ada/blob/main/kit/publico-ou-fechado.md" target="_blank" rel="noopener">Público ou fechado</a>.</p></div>
+<div class="bloco"><h3>Onde baixar?</h3><p class="mut">Não há instalador: são folhas de texto. O repositório é <a href="https://github.com/inematds/gpt-ada" target="_blank" rel="noopener">github.com/inematds/gpt-ada</a>.</p></div>
+<div class="bloco"><h3>É técnico?</h3><p class="mut">Os comandos e o teste estão no <a href="https://github.com/inematds/gpt-ada/blob/main/README.md" target="_blank" rel="noopener">README</a>. Para montar do zero, veja o <a href="https://github.com/inematds/gpt-ada/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">playbook</a>.</p></div></div>
+</div></div></section>
+
+<section id="video" data-gv-secao hidden><div class="wrap">
+<p class="kicker">Vídeos</p>
+<h2>Veja o projeto em vídeo</h2>
+<!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
+<!-- VIDEOS:FIM -->
+</div></section>
+
+<section id="prova"><div class="wrap"><p class="kicker">Medido</p><h2>O nosso teste e os números da OpenAI, separados</h2>
+<div class="numeros">
+<div class="numero"><b>49 de 49</b><span>nosso teste: o pedido com juiz, no Codex e no Claude Code, passou em todos os casos que a IA podia ver.</span></div>
+<div class="numero"><b>32 de 32</b><span>nosso teste: os casos guardados, que a IA não viu, também passaram nos dois.</span></div>
+<div class="numero"><b>Empate</b><span>nosso teste: sem juiz, o Claude Code fez os mesmos 49 e 32. Em projeto pequeno e bem descrito, o juiz trouxe a prova, não um resultado melhor.</span></div>
+<div class="numero"><b>~70</b><span>agentes por vez no projeto da OpenAI, com 1 engenheiro, em 2 dias, segundo a empresa. Não achamos conferência de fora.</span></div></div>
+<p class="sub fonte">Teste de 22/12/2026, uma rodada por caso: Codex com juiz, 67 segundos; Claude Code com juiz, 224; Claude Code sem juiz, 52. <a href="https://github.com/inematds/gpt-ada/blob/main/teste/RESULTADO.md" target="_blank" rel="noopener">Resultado completo</a>. Fontes: <a href="https://community.openai.com/t/introducing-openai-voyager-and-gpt-ada/1444596" target="_blank" rel="noopener">OpenAI</a>, <a href="https://maccus.fr/en/gpt-ada-javascript-engine/" target="_blank" rel="noopener">MACCUS</a>, <a href="https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/" target="_blank" rel="noopener">TechCrunch</a> e <a href="https://www.anthropic.com/news/expanding-safeguards-ai-research" target="_blank" rel="noopener">Anthropic</a>. <a href="https://github.com/inematds/gpt-ada/blob/main/FONTES.md" target="_blank" rel="noopener">Lista completa</a>.</p></div></section>
+
+<section id="perguntas"><div class="wrap"><div class="col"><p class="kicker">Perguntas</p><h2>Perguntas antes de começar</h2><div class="faq">
+<details><summary>Preciso programar?</summary><p>Para ler as folhas, não. Para o pedido, você diz o que é certo, e a IA escreve o teste. Se o projeto for um programa, ela faz o programa também.</p></details>
+<details><summary>Serve para texto e planilha?</summary><p>Serve quando dá para conferir: a soma bate, todos os nomes estão na lista, nenhum prazo ficou vazio. O que é gosto, você julga.</p></details>
+<details><summary>E se a IA mudar o teste para passar?</summary><p>O pedido proíbe, e os casos guardados pegam. Guarde uma cópia do juiz fora da pasta e compare no fim.</p></details>
+<details><summary>Quantos agentes eu uso?</summary><p>Comece com 2 a 4. Os 70 da OpenAI eram para um projeto enorme, com outro modelo e muito mais computador.</p></details>
+<details><summary>Já uso os modelos GPT-6. Tem algo para mim?</summary><p>Tem. O guia <a href="https://inematds.github.io/gpt62-rende-mais/guia/" target="_blank" rel="noopener">GPT-6.2 rende mais</a> traz dicas para os modelos públicos da OpenAI.</p></details>
+</div></div></div></section>
+
+<section class="fecho"><div class="wrap"><h2>Quem decide hoje se o trabalho da sua IA está pronto: você, ela ou um teste?</h2>
+<p>O kit GPT-Ada é grátis no inema.club, direto na internet.</p>
+<div class="cta"><a class="btn" href="#comecar">Copiar o pedido e começar</a></div>
+<p class="tresv"><a href="#jeitos">As 4 peças</a> · <a href="https://github.com/inematds/gpt-ada/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Construir do zero (playbook)</a> · <a href="https://github.com/inematds/gpt-ada" target="_blank" rel="noopener">O kit no GitHub</a></p></div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Rodapé">
+    <span>GPT-Ada · kit do INEMA</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/gpt-ada" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Tema claro", "temaEscuro": "Tema escuro", "copiado": "Copiado", "avisoCopiado": "Pedido copiado.", "selecione": "Selecione o texto e copie", "pausar": "Pausar", "repetir": "Repetir"};
+(function(){
+  var K='gpt-ada-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>

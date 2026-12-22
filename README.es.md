@@ -1,0 +1,59 @@
+# GPT-Ada: la forma de trabajar que ya puedes usar
+
+[![GPT-Ada: la forma de trabajar que ya puedes usar](guia/assets/banner-es.jpg)](https://inematds.github.io/gpt-ada/guia/es/)
+
+**🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
+
+📖 Guía: **https://inematds.github.io/gpt-ada/guia/es/**
+
+## Qué es
+
+GPT-Ada, la IA más potente de OpenAI, solo está disponible para empresas e investigadores seleccionados. Puedes aplicar la forma de trabajar que mostró la empresa con GPT-Ada a los modelos que ya usas: una prueba decide si el trabajo está listo y varios agentes se reparten las tareas. Este kit gratuito incluye tres fichas: el proyecto con juez, con una instrucción para pegar en Codex o Claude Code; lo que bloqueará el próximo Claude Opus; y lo que hoy es público o de acceso restringido.
+
+**El kit no da acceso a GPT-Ada ni promete el resultado de OpenAI.**
+
+| Ficha | Para qué sirve |
+|---|---|
+| [Proyecto con juez](kit/projeto-com-juiz.md) (en portugués) | Completar el objetivo, la prueba y las partes del proyecto, y pegar la instrucción |
+| [El próximo Opus](kit/proximo-opus-bloqueia.md) (en portugués) | Saber si el bloqueo anunciado por Anthropic afecta tu trabajo |
+| [Público o de acceso restringido](kit/publico-ou-fechado.md) (en portugués) | Ver qué puedes usar al 22/12/2026 |
+
+## Instrucción para pegar en la IA
+
+> Lee la ficha kit/projeto-com-juiz.md del repositorio https://github.com/inematds/gpt-ada y trabaja conmigo de esa manera. Primero, hazme una pregunta a la vez para completar la ficha. Después, propón el juez con sus casos de prueba y espera mi aprobación antes de empezar a construir. Solo di "listo" si incluyes la última salida del juez.
+
+## Dónde descargarlo
+
+No hay instalador. El repositorio está en https://github.com/inematds/gpt-ada.
+
+## Qué medimos
+
+El 22/12/2026, la instrucción con juez pasó 49 de 49 casos visibles y 32 de 32 casos reservados, tanto en Codex como en Claude Code. Sin juez, Claude Code también acertó en todos los casos y tardó menos. En un proyecto pequeño y bien descrito, el juez aportó evidencia de que el resultado era correcto, pero no lo mejoró. Consulta los detalles en [teste/RESULTADO.md](teste/RESULTADO.md) (en portugués).
+
+---
+
+## Instalación técnica
+
+- **Requisitos:** una suscripción a Codex o Claude Code. Para repetir nuestra prueba, necesitas Python 3 y Bash. No hay dependencias que instalar.
+- **Descargar:** `git clone https://github.com/inematds/gpt-ada.git`
+- **Repetir la prueba:** copia `teste/projeto/` a una carpeta nueva, abre la IA en esa carpeta, pega el contenido de `teste/pedido-com-juiz.txt` y, al final, ejecuta `bash teste/confere.sh <pasta>`.
+- **Resultado inicial:** `python3 teste/projeto/juiz.py` muestra 0 de 49 porque el programa todavía no existe.
+- **Archivos:** `kit/` contiene las fichas; `teste/` contiene la especificación, el juez, los casos, las instrucciones y el resultado; `guia/` contiene la página.
+
+## El proceso, de principio a fin
+
+| Paso | Qué sucede | Comando | Quién lo hace |
+|---|---|---|---|
+| 1 | Verificar los hechos y actualizar las fichas y el archivo `FONTES.md` | — | 🧠 sesión con Nei |
+| 2 | Probar la instrucción en carpetas nuevas | `claude -p "$(cat teste/pedido-com-juiz.txt)"` o `codex exec` con la misma instrucción | 🤖 `claude -p` / `codex exec` |
+| 3 | Verificar el resultado con los casos reservados | `bash teste/confere.sh <pasta>` | ⚙️ script |
+| 4 | Preparar la guía en los tres idiomas | `novo-guia.py gpt-ada --monta` y `--idiomas` (skill projetos-landing-guia) | ⚙️ script + 🤖 traductor |
+| 5 | Verificar que cumpla el estándar y hacer la revisión | `pronto-para-revisar.py gpt-ada` y un revisor independiente | ⚙️ script + 🤖 revisor |
+| 6 | Publicar | `git push` (GitHub Pages publica automáticamente) | 🤖 sesión |
+| 7 | Agregar los videos a la página | temporizador de `guia-videos` | ⚙️ temporizador |
+
+## Fuentes y licencia
+
+Todas las fuentes están en [FONTES.md](FONTES.md) (en portugués). Para armar el proyecto desde cero, consulta [PLAYBOOK.md](PLAYBOOK.md) (en portugués). Licencia [MIT](LICENSE). Proyecto independiente, sin vínculos con OpenAI ni Anthropic.
+
+Consulta también [GPT-6.2 rende mais](https://github.com/inematds/gpt62-rende-mais) para ver consejos sobre los modelos públicos de OpenAI.
