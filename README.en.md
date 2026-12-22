@@ -36,7 +36,7 @@ On December 22, 2026, the prompt with a judge passed 49 out of 49 visible cases 
 
 - **Requirements:** A Codex or Claude Code subscription. To reproduce our test, you’ll need Python 3 and Bash. There are no dependencies to install.
 - **Download:** `git clone https://github.com/inematds/gpt-ada.git`
-- **Reproduce the test:** Copy `teste/projeto/` to a new folder, start your AI tool in that folder, paste `teste/pedido-com-juiz.txt`, and run `bash teste/confere.sh <pasta>` when it finishes.
+- **Reproduce the test:** Copy `teste/projeto/` to a new folder, start your AI tool in that folder, paste `teste/pedido-com-juiz.txt`, and run `bash teste/confere.sh <folder>` when it finishes.
 - **Starting score:** `python3 teste/projeto/juiz.py` shows 0 out of 49 because the program hasn’t been built yet.
 - **Files:** `kit/` contains the worksheets, `teste/` contains the specification, judge, test cases, prompts, and results, and `guia/` contains the guide page.
 
@@ -46,7 +46,7 @@ On December 22, 2026, the prompt with a judge passed 49 out of 49 visible cases 
 |---|---|---|---|
 | 1 | Check the facts and update the worksheets and `FONTES.md` | — | 🧠 session with Nei |
 | 2 | Test the prompt in new folders | `claude -p "$(cat teste/pedido-com-juiz.txt)"` or `codex exec` with the same prompt | 🤖 `claude -p` / `codex exec` |
-| 3 | Check against the held-out cases | `bash teste/confere.sh <pasta>` | ⚙️ script |
+| 3 | Check against the held-out cases | `bash teste/confere.sh <folder>` | ⚙️ script |
 | 4 | Build the guide in all three languages | `novo-guia.py gpt-ada --monta` and `--idiomas` (projetos-landing-guia skill) | ⚙️ script + 🤖 translator |
 | 5 | Check that the guide meets the standards and review it | `pronto-para-revisar.py gpt-ada` and independent reviewer | ⚙️ script + 🤖 reviewer |
 | 6 | Publish | `git push` (GitHub Pages publishes automatically) | 🤖 session |
@@ -56,4 +56,4 @@ On December 22, 2026, the prompt with a judge passed 49 out of 49 visible cases 
 
 All sources are listed in [FONTES.md](FONTES.md) (in Portuguese). To build from scratch, see [PLAYBOOK.md](PLAYBOOK.md) (in Portuguese). [MIT](LICENSE) license. This is an independent project with no affiliation with OpenAI or Anthropic.
 
-See also: [GPT-6.2 rende mais](https://github.com/inematds/gpt62-rende-mais), tips for using OpenAI’s public models.
+See also: [Get More Out of GPT-6.2](https://github.com/inematds/gpt62-rende-mais), tips for using OpenAI’s public models.
