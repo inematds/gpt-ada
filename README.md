@@ -15,7 +15,7 @@ O GPT-Ada, a IA mais forte da OpenAI, só vai para empresas e pesquisadores esco
 | Folha | Para quê |
 |---|---|
 | [Projeto com juiz](kit/projeto-com-juiz.md) | Preencher o objetivo, o teste e as partes, e colar o pedido |
-| [O próximo Opus](kit/proximo-opus-bloqueia.md) | Saber se o bloqueio anunciado pela Anthropic pega o seu trabalho |
+| [O limite do Opus 5.6](kit/proximo-opus-bloqueia.md) | Saber se o bloqueio da Anthropic pega o seu trabalho |
 | [Público ou fechado](kit/publico-ou-fechado.md) | Ver o que dá para usar em 22/12/2026 |
 
 ## Pedido para colar na IA

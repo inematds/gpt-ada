@@ -15,7 +15,7 @@ GPT-Ada, la IA más potente de OpenAI, solo está disponible para empresas e inv
 | Ficha | Para qué sirve |
 |---|---|
 | [Proyecto con juez](kit/projeto-com-juiz.md) (en portugués) | Completar el objetivo, la prueba y las partes del proyecto, y pegar la instrucción |
-| [El próximo Opus](kit/proximo-opus-bloqueia.md) (en portugués) | Saber si el bloqueo anunciado por Anthropic afecta tu trabajo |
+| [El límite de Opus 5.6](kit/proximo-opus-bloqueia.md) (en portugués) | Saber si el bloqueo de Anthropic afecta tu trabajo |
 | [Público o restringido](kit/publico-ou-fechado.md) (en portugués) | Ver qué puedes usar al 22/12/2026 |
 
 ## Instrucción para pegar en la IA

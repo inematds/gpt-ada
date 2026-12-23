@@ -11,7 +11,8 @@ Conferidas em 22/12/2026. A página do anúncio no site da OpenAI não abriu par
 | Motor JavaScript jillclimb: 1 engenheiro, 2 dias, cerca de 70 agentes por vez, mais de 3.000 horas de agente, mais de 375 mil linhas de código e testes, mais de 98% nos testes escolhidos | [TestingCatalog](https://www.testingcatalog.com/openai-launches-voyager-program-with-new-gpt-ada-model/) |
 | 2.130 palavras em 88 mensagens até passar de 98%; o engenheiro escolheu os testes; o resultado final publicado inclui trabalho de outros modelos | [MACCUS](https://maccus.fr/en/gpt-ada-javascript-engine/) |
 | O código do jillclimb, aberto e marcado como experimental | [OpenAI no GitHub](https://github.com/openai/jillclimb) |
-| O que o próximo Opus bloqueia, o que não bloqueia, modelos internos e adiamento do pré-treino | [Anthropic, 18/12/2026](https://www.anthropic.com/news/expanding-safeguards-ai-research) |
+| O bloqueio em vigor no Claude Opus 5.6, a troca para o Opus 5.5 e a estimativa de menos de 0,1% das sessões | [Anthropic, 21/12/2026](https://www.anthropic.com/news/claude-opus-5-6) |
+| O anúncio do bloqueio, o que não é alvo, modelos internos e adiamento do pré-treino | [Anthropic, 18/12/2026](https://www.anthropic.com/news/expanding-safeguards-ai-research) |
 | O teste do nosso pedido | [teste/RESULTADO.md](teste/RESULTADO.md) |
 
 **Cuidado com os números do jillclimb:** são da OpenAI. Não achamos conferência independente deles.

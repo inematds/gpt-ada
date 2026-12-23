@@ -15,7 +15,7 @@ GPT-Ada, OpenAI’s most capable AI, is available only to selected companies and
 | Worksheet | What it’s for |
 |---|---|
 | [Project with a judge](kit/projeto-com-juiz.md) (in Portuguese) | Define the goal, the test, and the parts of the project, then paste the prompt |
-| [The next Opus](kit/proximo-opus-bloqueia.md) (in Portuguese) | Find out whether the block announced by Anthropic affects your work |
+| [The Opus 5.6 limit](kit/proximo-opus-bloqueia.md) (in Portuguese) | Find out whether Anthropic’s block affects your work |
 | [Public or restricted](kit/publico-ou-fechado.md) (in Portuguese) | See what you can use as of December 22, 2026 |
 
 ## Prompt to paste into your AI
