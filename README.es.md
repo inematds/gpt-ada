@@ -6,6 +6,8 @@
 
 📖 Guía: **https://inematds.github.io/gpt-ada/guia/es/**
 
+🎬 Video (en portugués): [GPT-Ada, de OpenAI: ¿la mejor IA tendrá portero? 3 futuros posibles](https://www.youtube.com/watch?v=vVkjDy5VFv4)
+
 ## Qué es
 
 GPT-Ada, la IA más potente de OpenAI, solo está disponible para empresas e investigadores seleccionados. Puedes aplicar la forma de trabajar que mostró la empresa con GPT-Ada a los modelos que ya usas: una prueba decide si el trabajo está listo y varios agentes se reparten las tareas. Este kit gratuito incluye tres fichas: el proyecto con juez, con una instrucción para pegar en Codex o Claude Code; lo que bloqueará el próximo Claude Opus; y lo que hoy es público o de acceso restringido.

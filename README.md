@@ -6,6 +6,8 @@
 
 📖 Guia: **https://inematds.github.io/gpt-ada/guia/**
 
+🎬 Vídeo: [GPT-Ada, da OpenAI: a melhor IA vai ter porteiro? 3 futuros possíveis](https://www.youtube.com/watch?v=vVkjDy5VFv4)
+
 ## O que é
 
 O GPT-Ada, a IA mais forte da OpenAI, só vai para empresas e pesquisadores escolhidos. O jeito de trabalhar que a empresa mostrou com ele cabe nos modelos que você já usa: um teste decide se está pronto, e vários agentes dividem o trabalho. Este kit gratuito traz três folhas: o projeto com juiz, com o pedido para colar no Codex ou no Claude Code; o que o próximo Claude Opus vai bloquear; e o que hoje é público ou fechado.
