@@ -8,6 +8,8 @@
 
 🎬 Video (in Portuguese): [OpenAI’s GPT-Ada: Will the best AI have a gatekeeper? 3 possible futures](https://www.youtube.com/watch?v=vVkjDy5VFv4)
 
+🎬 Short (in Portuguese): [OpenAI’s GPT-Ada: Is the future of AI invite-only?](https://www.youtube.com/watch?v=I2K7WWea-mk)
+
 ## What it is
 
 GPT-Ada, OpenAI’s most capable AI, is available only to selected companies and researchers. The workflow OpenAI demonstrated with it works with the models you already use: a test determines when the work is ready, and several agents split up the work. This free kit includes three worksheets: a project with a judge, including a prompt to paste into Codex or Claude Code; what the next Claude Opus will block; and what is currently public or restricted.
