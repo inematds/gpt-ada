@@ -34,6 +34,26 @@ Não há instalador. O repositório é https://github.com/inematds/gpt-ada.
 
 Em 22/12/2026, o pedido com juiz passou em 49 de 49 casos visíveis e 32 de 32 guardados, no Codex e no Claude Code. Sem juiz, o Claude Code também acertou tudo e foi mais rápido. Em projeto pequeno e bem descrito, o juiz trouxe a prova, não um resultado melhor. Detalhes em [teste/RESULTADO.md](teste/RESULTADO.md).
 
+## O que vem no kit
+
+Este kit serve para você organizar um projeto com a IA de modo que um teste, e não a palavra dela, diga se cada caso passou, usando os modelos públicos de hoje. Para isso, você recebe:
+
+**As peças principais**
+
+- **[Folha do projeto com juiz](kit/projeto-com-juiz.md)**: mostra o que definir antes de abrir a IA: objetivo, teste, casos, partes, limites e hora de parar.
+- **[Pedido para colar na IA](kit/projeto-com-juiz.md)**: orienta a IA a dividir o trabalho entre agentes, não mexer no teste e só dizer pronto com o placar colado.
+- **[O limite do Claude Opus 5.6](kit/proximo-opus-bloqueia.md)**: mostra, caso a caso, o que a Anthropic bloqueia na criação de modelos de linguagem e o que não é alvo.
+- **[Público ou fechado](kit/publico-ou-fechado.md)**: compara o que a OpenAI e a Anthropic liberam ao público e o que guardam, com data de 23/12/2026.
+
+**O que vem junto**
+
+- **[Playbook](PLAYBOOK.md)**: ensina a montar um projeto com juiz, da pasta vazia à conferência final, e o que fazer quando algo dá errado.
+- **[Projeto de exemplo com juiz](teste/projeto)**: traz a descrição de um recibo de boleto atrasado, 49 casos e o programa que mostra o placar por parte.
+- **[Conferência com casos guardados](teste/confere.sh)**: roda os 49 casos visíveis e mais 32 separados no código do exemplo, e avisa se o juiz da pasta foi alterado.
+- **[Resultado do nosso teste](teste/RESULTADO.md)**: compara três rodadas, com e sem juiz, e conta também o que o teste não prova.
+- **[Programas que as IAs entregaram](teste/saidas)**: guarda o código das três rodadas, para você ler ou conferir de novo.
+- **[Lista de fontes](FONTES.md)**: reúne os links que sustentam as afirmações do kit, para você conferir por conta própria.
+
 ---
 
 ## Instalação técnica

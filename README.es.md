@@ -34,6 +34,26 @@ No hay instalador. El repositorio está en https://github.com/inematds/gpt-ada.
 
 El 22/12/2026, la instrucción con juez pasó 49 de 49 casos visibles y 32 de 32 casos reservados, tanto en Codex como en Claude Code. Sin juez, Claude Code también acertó en todos los casos y tardó menos. En un proyecto pequeño y bien descrito, el juez aportó evidencia de que el resultado era correcto, pero no lo mejoró. Consulta los detalles en [teste/RESULTADO.md](teste/RESULTADO.md) (en portugués).
 
+## Qué incluye el kit
+
+Este kit te ayuda a organizar un proyecto con la IA usando los modelos de acceso público de hoy, para que una prueba te diga si cada caso pasó sin tener que confiar en la palabra de la IA. Para eso, recibes lo siguiente:
+
+**Las piezas principales**
+
+- **[Hoja del proyecto con juez (en portugués)](kit/projeto-com-juiz.md)**: te muestra cómo definir el objetivo, la prueba, los casos, las partes, los límites y cuándo parar antes de abrir la IA.
+- **[Instrucción para pegar en tu IA (en portugués)](kit/projeto-com-juiz.md)**: le indica a la IA que divida el trabajo entre agentes, deje intacta la prueba y solo dé el trabajo por terminado cuando incluya el puntaje en su respuesta.
+- **[El límite de Claude Opus 5.6 (en portugués)](kit/proximo-opus-bloqueia.md)**: te muestra, caso por caso, qué bloquea Anthropic al crear modelos de lenguaje y qué queda fuera de ese bloqueo.
+- **[Acceso público o restringido (en portugués)](kit/publico-ou-fechado.md)**: compara qué ponen OpenAI y Anthropic a disposición del público y qué reservan para unos pocos, con datos al 23 de diciembre de 2026.
+
+**Qué más incluye el kit**
+
+- **[Playbook (en portugués)](PLAYBOOK.md)**: te enseña a armar un proyecto con juez, desde la carpeta vacía hasta la revisión final, y qué hacer si algo sale mal.
+- **[Proyecto de ejemplo con juez](teste/projeto)**: incluye la descripción del recibo de un boleto bancario pagado con retraso, 49 casos y el programa que muestra el puntaje de cada parte.
+- **[Revisión con los casos guardados](teste/confere.sh)**: ejecuta los 49 casos visibles y otros 32 guardados aparte en el código del ejemplo, y te avisa si se modificó el juez de la carpeta.
+- **[Resultado de nuestra prueba (en portugués)](teste/RESULTADO.md)**: compara tres rondas, con y sin juez, y explica qué queda sin comprobar.
+- **[Programas que entregaron las IA](teste/saidas)**: reúne el código de las tres rondas para que puedas leerlo o volver a revisarlo.
+- **[Lista de fuentes (en portugués)](FONTES.md)**: reúne los enlaces que respaldan las afirmaciones del kit para que puedas verificarlas por tu cuenta.
+
 ---
 
 ## Instalación técnica

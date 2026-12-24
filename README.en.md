@@ -34,6 +34,26 @@ There’s no installer. The repository is https://github.com/inematds/gpt-ada.
 
 On December 22, 2026, the prompt with a judge passed 49 out of 49 visible cases and 32 out of 32 held-out cases in both Codex and Claude Code. Without a judge, Claude Code also passed every case and finished faster. On a small, well-specified project, the judge provided proof without improving the result. See [teste/RESULTADO.md](teste/RESULTADO.md) (in Portuguese) for details.
 
+## What’s in the kit
+
+This kit helps you organize a project with AI using models available to the public today, with a test you can run yourself to see whether each case passed. Here’s what you get:
+
+**The main pieces**
+
+- **[A project with a judge: the sheet (in Portuguese)](kit/projeto-com-juiz.md)**: shows what to define before you open your AI: the goal, the test, the cases, the parts, the limits, and when to stop.
+- **[Prompt to paste into your AI (in Portuguese)](kit/projeto-com-juiz.md)**: tells the AI to split up the work among agents, leave the test alone, and paste the score when it says the work is done.
+- **[The Claude Opus 5.6 limit (in Portuguese)](kit/proximo-opus-bloqueia.md)**: shows, case by case, what Anthropic blocks when it comes to building language models and what it allows.
+- **[Public or restricted (in Portuguese)](kit/publico-ou-fechado.md)**: compares what OpenAI and Anthropic make available to the public and what they restrict as of December 23, 2026.
+
+**What else is included**
+
+- **[Playbook (in Portuguese)](PLAYBOOK.md)**: shows you how to set up a project with a judge, from an empty folder through the final review, and what to do when something goes wrong.
+- **[Example project with a judge](teste/projeto)**: includes a description of a receipt for a Brazilian payment slip that was paid late, 49 cases, and the program that shows the score for each part.
+- **[Check with saved cases](teste/confere.sh)**: runs the 49 visible cases and 32 saved cases against the example code and flags any changes to the judge in the project folder.
+- **[Our test results (in Portuguese)](teste/RESULTADO.md)**: compares three runs with and without a judge and explains what the test leaves unanswered.
+- **[Programs the AIs delivered](teste/saidas)**: includes the code from all three runs so you can read it or check it again.
+- **[Sources (in Portuguese)](FONTES.md)**: lists the sources behind the kit’s claims so you can verify them for yourself.
+
 ---
 
 ## Technical setup
