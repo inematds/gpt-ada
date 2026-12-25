@@ -34,6 +34,13 @@ No hay instalador. El repositorio está en https://github.com/inematds/gpt-ada.
 
 El 22/12/2026, la instrucción con juez pasó 49 de 49 casos visibles y 32 de 32 casos reservados, tanto en Codex como en Claude Code. Sin juez, Claude Code también acertó en todos los casos y tardó menos. En un proyecto pequeño y bien descrito, el juez aportó evidencia de que el resultado era correcto, pero no lo mejoró. Consulta los detalles en [teste/RESULTADO.md](teste/RESULTADO.md) (en portugués).
 
+## Cuánto cuesta
+
+La guía y el kit son gratuitos y no cobran por uso. Para usar la instrucción, necesitas una suscripción con Codex o Claude Code, y el trabajo consume el límite de tu plan. El kit no incluye el precio de la suscripción: revisa el precio en el sitio oficial.
+
+- **🧠 IA:** Ayuda a llenar la hoja, propone la prueba, reparte las partes entre agentes, hace y corrige. Cada agente adicional consume más del límite de tu plan.
+- **⚙️ Programa, sin IA:** El juez, una prueba en Python que se ejecuta en tu computadora. Compara cada respuesta con la clave de respuestas y muestra el marcador, sin gastar IA.
+
 ## Qué incluye el kit
 
 Este kit te ayuda a organizar un proyecto con la IA usando los modelos de acceso público de hoy, para que una prueba te diga si cada caso pasó sin tener que confiar en la palabra de la IA. Para eso, recibes lo siguiente:

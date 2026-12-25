@@ -34,6 +34,13 @@ There’s no installer. The repository is https://github.com/inematds/gpt-ada.
 
 On December 22, 2026, the prompt with a judge passed 49 out of 49 visible cases and 32 out of 32 held-out cases in both Codex and Claude Code. Without a judge, Claude Code also passed every case and finished faster. On a small, well-specified project, the judge provided proof without improving the result. See [teste/RESULTADO.md](teste/RESULTADO.md) (in Portuguese) for details.
 
+## How much it costs
+
+The guide and the kit are free, with no usage fees. To use the prompt, you need a subscription with Codex or Claude Code, and the work counts against your plan's limit. The kit doesn't list the subscription price: check the price on the official site.
+
+- **🧠 AI:** Helps you fill out the sheet, proposes the test, splits the parts among agents, does the work, and fixes it. Each extra agent uses more of your plan's limit.
+- **⚙️ Software, no AI:** The judge, a Python test that runs on your computer. It checks each answer against the answer key and shows the score, without using any AI.
+
 ## What’s in the kit
 
 This kit helps you organize a project with AI using models available to the public today, with a test you can run yourself to see whether each case passed. Here’s what you get:
